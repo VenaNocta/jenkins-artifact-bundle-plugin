@@ -78,48 +78,13 @@ public class BundleInfoStep extends Step implements Serializable {
 
 		private final BundleInfoStep step;
 
-		private CompoundTreeStyle style = null;
-
 		public BundleInfoExecution(final StepContext context, final BundleInfoStep step) {
 			super(context);
 			this.step = step;
 		}
 
 		protected CompoundTreeStyle getStyle() {
-			if (this.style == null) {
-				this.style = new CompoundTreeStyle() {
-					@Override
-					public CharSequence getInitialOffset() {
-						return "";
-					}
-
-					@Override
-					public CharSequence getNoElementOffset() {
-						return "  ";
-					}
-
-					@Override
-					public CharSequence getEmptyElementOffset() {
-						return "| ";
-					}
-
-					@Override
-					public CharSequence getElementOffset() {
-						return "├ ";
-					}
-
-					@Override
-					public CharSequence getLastElementOffset() {
-						return "└ ";
-					}
-
-					@Override
-					public boolean getTagsToUpper() {
-						return false;
-					}
-				};
-			}
-			return this.style;
+			return TreeStyle.SLIM;
 		}
 
 		public CompoundTree createTree(final CharSequence tag, final CharSequence value) {
@@ -159,7 +124,6 @@ public class BundleInfoStep extends Step implements Serializable {
 			getContext().onSuccess(null);
 			return true;
 		}
-
 	}
 
 	@Extension
@@ -184,7 +148,5 @@ public class BundleInfoStep extends Step implements Serializable {
 		public Set<? extends Class<?>> getProvidedContext() {
 			return Set.of();
 		}
-
 	}
-
 }

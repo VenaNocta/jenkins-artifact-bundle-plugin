@@ -87,11 +87,13 @@ public class BundleMergeStep extends Step implements Serializable {
 			return context.getBundle(id);
 		}
 
-		protected void log(final Level level, final String msg, final Throwable t) {
+		protected void log(Level level, final String msg, final Throwable t) {
 			try {
 				final PrintStream stream = getContext().get(TaskListener.class)
 						.getLogger();
-				final int lvl = level == null ? Level.INFO.intValue() : level.intValue();
+				if (level == null)
+					level = Level.INFO;
+				final int lvl = level.intValue();
 
 				final String header;
 				if (lvl <= Level.FINE.intValue())

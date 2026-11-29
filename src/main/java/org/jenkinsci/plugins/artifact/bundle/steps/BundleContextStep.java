@@ -101,13 +101,12 @@ public class BundleContextStep extends Step implements Serializable {
 				return;
 
 			try {
+				Result result;
 				if (context.get(FlowExecution.class) instanceof CpsFlowExecution exec) {
-					if (exec.getResult()
-							.isWorseThan(Result.UNSTABLE))
+					if ((result = exec.getResult()) != null && result.isWorseThan(Result.UNSTABLE))
 						return;
-				} else if (context.get(Run.class)
-						.getResult()
-						.isWorseThan(Result.UNSTABLE))
+				} else if ((result = context.get(Run.class)
+						.getResult()) != null && result.isWorseThan(Result.UNSTABLE))
 					return;
 
 				if (this.downstream != null)
