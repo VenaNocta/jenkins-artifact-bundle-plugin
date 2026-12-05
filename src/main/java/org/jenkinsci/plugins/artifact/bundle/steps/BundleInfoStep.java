@@ -33,6 +33,7 @@ import org.kohsuke.stapler.DataBoundConstructor;
 import org.kohsuke.stapler.DataBoundSetter;
 
 import hudson.Extension;
+import jenkins.runeduniverse.utils.logging.TreeStyle;
 import jenkins.util.VirtualFile;
 import net.runeduniverse.lib.utils.logging.log.SortedCompoundTree;
 import net.runeduniverse.lib.utils.logging.log.api.CompoundTree;
